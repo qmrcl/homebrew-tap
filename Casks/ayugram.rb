@@ -7,10 +7,24 @@ cask "ayugram" do
   desc "Desktop Telegram client with ghost mode and message history"
   homepage "https://github.com/AyuGram/AyuGramDesktop"
 
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
   app "AyuGram.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/AyuGram.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/AyuGram.app"]
   end
+
+  zap trash: [
+    "~/Library/Application Support/AyuGram Desktop",
+    "~/Library/Caches/com.ayugram.desktop",
+    "~/Library/HTTPStorages/com.ayugram.desktop",
+    "~/Library/HTTPStorages/com.ayugram.desktop.binarycookies",
+    "~/Library/Preferences/com.ayugram.desktop.plist",
+    "~/Library/Saved Application State/com.ayugram.desktop.savedState",
+    "~/Library/WebKit/com.ayugram.desktop",
+  ]
 end
